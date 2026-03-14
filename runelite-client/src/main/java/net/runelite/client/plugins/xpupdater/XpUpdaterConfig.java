@@ -63,4 +63,15 @@ public interface XpUpdaterConfig extends Config
 	{
 		return false;
 	}
+
+	@ConfigItem(
+		position = 5,
+		keyName = "ticksandtiles",
+		name = "Ticks and Tiles",
+		description = "Automatically updates your stats on ticksandtiles.com when you log out."
+	)
+	default boolean ticksandtiles()
+	{
+		return false;
+	}
 }

@@ -138,6 +138,7 @@ public class XpUpdaterPlugin extends Plugin
 		updateCml(username, worldTypes);
 		updateTempleosrs(accountHash, username, worldTypes);
 		updateWom(accountHash, username, worldTypes);
+		updateTat(accountHash, username, worldTypes);
 	}
 
 	private void updateCml(String username, EnumSet<WorldType> worldTypes)
@@ -223,6 +224,37 @@ public class XpUpdaterPlugin extends Plugin
 				.build();
 
 			sendRequest("Wise Old Man", request);
+		}
+	}
+
+	private void updateTat(long accountHash, String username, EnumSet<WorldType> worldTypes)
+	{
+		if (config.ticksandtiles()
+			&& !worldTypes.contains(WorldType.DEADMAN)
+			&& !worldTypes.contains(WorldType.NOSAVE_MODE)
+			&& !worldTypes.contains(WorldType.TOURNAMENT_WORLD))
+		{
+			HttpUrl url = new HttpUrl.Builder()
+				.scheme("https")
+				.host("ticksandtiles.com")
+				.addPathSegment("api")
+				.addPathSegment("player")
+				.addPathSegment("update")
+				.addPathSegment(username)
+				.build();
+
+			RequestBody formBody = new FormBody.Builder()
+				.add("accountHash", Long.toString(accountHash))
+				.add("worldtype", worldTypes.contains(WorldType.SEASONAL) ? "league" : "main")
+				.build();
+
+			Request request = new Request.Builder()
+				.header("User-Agent", "RuneLite")
+				.url(url)
+				.post(formBody)
+				.build();
+
+			sendRequest("Ticks and Tiles", request);
 		}
 	}
 
